@@ -1,0 +1,144 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Semeru Lava Tour — Informasi & Arsip Foto</title>
+  <meta name="description" content="Website singkat untuk tamu Lava Tour Semeru di Pronojiwo: sejarah, timeline erupsi, galeri foto, dan informasi keselamatan." />
+  <style>
+    :root{--accent:#2b6cb0;--muted:#6b7280;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--font, Inter),sans-serif;color:#0f172a;background:#fff;line-height:1.5}
+    header{background:linear-gradient(90deg,var(--accent),#4c51bf);color:#fff;padding:22px 16px}
+    .container{max-width:980px;margin:0 auto;padding:18px}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:8px 0 0;color:rgba(255,255,255,0.95)}.card{background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06);padding:16px;margin-bottom:16px}
+.grid{display:grid;gap:12px}
+.grid.cols-2{grid-template-columns:repeat(2,1fr)}
+.grid.cols-3{grid-template-columns:repeat(3,1fr)}
+
+.timeline{padding-left:8px;border-left:3px dashed #e6edf9}
+.timeline-item{margin:12px 0}
+.meta{color:var(--muted);font-size:13px}
+
+.gallery{display:flex;flex-wrap:wrap;gap:8px}
+.thumb{width:calc(50% - 8px);border-radius:8px;overflow:hidden;cursor:pointer}
+.thumb img{width:100%;height:160px;object-fit:cover;display:block}
+
+.fullview{position:fixed;inset:0;background:rgba(2,6,23,0.7);display:flex;align-items:center;justify-content:center;padding:24px;z-index:60;visibility:hidden;opacity:0;transition:opacity .18s}
+.fullview.open{visibility:visible;opacity:1}
+.fullview img{max-width:95%;max-height:85%;border-radius:8px;box-shadow:0 10px 40px rgba(2,6,23,0.5)}
+.close-btn{position:absolute;top:20px;right:20px;background:#fff;border-radius:999px;padding:6px 10px;cursor:pointer}
+
+footer{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+
+/* responsive */
+@media(min-width:720px){
+  .thumb{width:calc(33.333% - 8px)}
+  h1{font-size:24px}
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Semeru Lava Tour — Info & Galeri</h1>
+      <p class="lead">Scan QR ini di lokasi (Pronojiwo) untuk melihat foto historis, timeline erupsi, dan narasi singkat yang bisa dibaca tamu saat tour.</p>
+    </div>
+  </header>  <main class="container" style="padding-top:20px">
+    <section class="card">
+      <h2>Petunjuk singkat</h2>
+      <p>Website ini dibuat untuk memudahkan tamu membaca informasi tanpa mengunduh file. Untuk memakai: <strong>hosting satu file HTML ini</strong> (contoh: GitHub Pages, Netlify, atau hosting sederhana). Setelah tersedia URL publik, buat QR code yang mengarah ke URL tersebut dan tempelkan di papan informasi tour.</p>
+      <ol>
+        <li>Upload file ini ke hosting (satu file HTML cukup).</li>
+        <li>Ganti gambar di folder <code>/images</code> dengan foto asli (nama file sesuai metadata di halaman Gallery).</li>
+        <li>Gunakan layanan QR gratis, contoh:<br><code>https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=YOUR_URL</code></li>
+      </ol>
+    </section><section class="card">
+  <h2>Ringkasan untuk Tamu</h2>
+  <p>Gunung Semeru adalah puncak tertinggi di Pulau Jawa (sekitar 3.676 m). Semeru aktif secara berkala—ada catatan erupsi penting di tahun 1941, 1967–68, 1994, 2002, 2014, 2020, dan 2021. Lava Tour di Pronojiwo menawarkan pengalaman melihat lanskap pasca letusan dengan panduan lokal yang berpengalaman.</p>
+  <p class="meta">Catatan keselamatan: selalu ikuti arahan guide; area tertentu bisa ditutup saat aktivitas meningkat.</p>
+</section>
+
+<section class="card">
+  <h2>Timeline Erupsi (pilihan)</h2>
+  <div class="timeline">
+    <div class="timeline-item"><strong>1994</strong> — Erupsi besar dengan awan panas, banyak korban dan kerusakan di sekitarnya.</div>
+    <div class="timeline-item"><strong>2002</strong> — Peningkatan aktivitas dan beberapa avalanche / guguran piroklastik tercatat.</div>
+    <div class="timeline-item"><strong>2014</strong> — Letusan eksplosif, penutupan jalur pendakian sementara.</div>
+    <div class="timeline-item"><strong>2020</strong> — Aktivitas abu dan guguran berulang; tercatat di laporan resmi.</div>
+    <div class="timeline-item"><strong>2021 (4 Des)</strong> — Erupsi besar dengan awan panas yang menyebabkan korban; dampaknya panjang.</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Gallery Foto (GANTI DENGAN FOTO ASLI)</h2>
+  <p class="meta">Klik gambar untuk memperbesar. Nama file & tahun dicantumkan di tiap caption — ganti file di folder <code>/images</code> sesuai nama.</p>
+  <div id="gallery" class="gallery">
+    <!-- contoh thumbnail; ganti file di folder images/ -->
+    <div class="thumb" data-full="images/semeru_1994.jpg" data-caption="1994 — Awan panas dan lahar"> <img src="images/semeru_1994.jpg" alt="Semeru 1994"> </div>
+    <div class="thumb" data-full="images/semeru_2002.jpg" data-caption="2002 — Guguran piroklastik"> <img src="images/semeru_2002.jpg" alt="Semeru 2002"> </div>
+    <div class="thumb" data-full="images/semeru_2014.jpg" data-caption="2014 — Letusan eksplosif dan abu"> <img src="images/semeru_2014.jpg" alt="Semeru 2014"> </div>
+    <div class="thumb" data-full="images/semeru_2020.jpg" data-caption="2020 — Plume abu dan aktivitas"> <img src="images/semeru_2020.jpg" alt="Semeru 2020"> </div>
+    <div class="thumb" data-full="images/ranu_kumbolo.jpg" data-caption="Ranu Kumbolo — spot berkemah"> <img src="images/ranu_kumbolo.jpg" alt="Ranu Kumbolo"> </div>
+    <div class="thumb" data-full="images/oro_oro_ombo.jpg" data-caption="Oro-oro Ombo — Savana"> <img src="images/oro_oro_ombo.jpg" alt="Oro-oro Ombo"> </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Naskah Singkat untuk Pemandu (versi 30–60 detik)</h2>
+  <div class="grid cols-2">
+    <div>
+      <strong>Opening (30s)</strong>
+      <p>"Selamat datang di Lava Tour Semeru. Di depan kita adalah lanskap hasil dari aktivitas salah satu gunung paling aktif di Jawa. Semeru telah meletus berkali-kali sepanjang sejarah modern, termasuk peristiwa besar yang tercatat pada 1994, 2002, 2014, dan 2021."</p>
+    </div>
+    <div>
+      <strong>Keselamatan (30s)</strong>
+      <p>"Kami akan menjelaskan area yang aman dan tidak, mohon ikuti arahan guide. Jangan mendekat ke sungai lahar atau lereng yang baru saja disapu abu karena berisiko longsor dan gas berbahaya."</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Contoh QR Code</h2>
+  <p class="meta">Contoh (ganti <code>YOUR_URL</code> dengan URL hosting halaman ini):</p>
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://example.com/semeru" alt="QR example">
+  <p class="meta">Gunakan layanan QR di atas untuk membuat QR statis atau cetak QR di papan informasi tour.</p>
+</section>
+
+  </main>  <div id="fullview" class="fullview" role="dialog" aria-hidden="true">
+    <button id="closeBtn" class="close-btn">Tutup</button>
+    <div style="text-align:center;color:#fff">
+      <img id="fullImg" src="" alt="Preview">
+      <div id="caption" style="margin-top:10px;color:#fff"></div>
+    </div>
+  </div>  <footer>
+    <div class="container">Dibuat untuk Lava Tour Pronojiwo — Isi foto dengan arsip PVMBG / koleksi lokal. Pastikan hak cipta & izin penggunaan sebelum menampilkan ke publik.</div>
+  </footer>  <script>
+    // Simple lightbox for thumbnails
+    const thumbs = document.querySelectorAll('.thumb');
+    const full = document.getElementById('fullview');
+    const fullImg = document.getElementById('fullImg');
+    const caption = document.getElementById('caption');
+    const closeBtn = document.getElementById('closeBtn');
+
+    thumbs.forEach(t=>t.addEventListener('click', ()=>{
+      const fullsrc = t.getAttribute('data-full');
+      const cap = t.getAttribute('data-caption') || '';
+      fullImg.src = fullsrc;
+      caption.textContent = cap;
+      full.classList.add('open');
+      full.setAttribute('aria-hidden','false');
+    }));
+
+    closeBtn.addEventListener('click', ()=>{
+      full.classList.remove('open');
+      full.setAttribute('aria-hidden','true');
+      fullImg.src='';
+    });
+
+    full.addEventListener('click', (e)=>{ if(e.target===full) { full.classList.remove('open'); fullImg.src=''; full.setAttribute('aria-hidden','true'); } });
+  </script></body>
+</html>
